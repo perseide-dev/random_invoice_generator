@@ -1,17 +1,22 @@
 import { Injectable, CanActivate, ExecutionContext, UnauthorizedException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { Observable } from 'rxjs';
 
 @Injectable()
 export class ApiKeyGuard implements CanActivate {
+  constructor(private configService: ConfigService) {}
+
   canActivate(
     context: ExecutionContext,
   ): boolean | Promise<boolean> | Observable<boolean> {
     const request = context.switchToHttp().getRequest();
     const apiKey = request.headers['x-api-key'];
 
-    // In a real application, this should be an environment variable.
-    // For this test task, we use a simple hardcoded or env-based key.
-    const validApiKey = process.env.API_KEY || 'test-n8n-secret-key';
+    const validApiKey = this.configService.get<string>('API_KEY');
+
+    if (!validApiKey) {
+      throw new UnauthorizedException('API_KEY is not configured on the server.');
+    }
 
     if (!apiKey) {
       throw new UnauthorizedException('API key is missing.');

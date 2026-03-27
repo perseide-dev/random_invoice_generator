@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { ReceiptController } from './infrastructure/controllers/receipt.controller';
 import { GenerateRandomReceiptUseCase } from './application/use-cases/generate-random-receipt.use-case';
 import { GenerateRandomReceiptImageUseCase } from './application/use-cases/generate-random-receipt-image.use-case';
@@ -8,7 +9,11 @@ import { PdfGeneratorPort } from './domain/ports/pdf-generator.port';
 import { ImageGeneratorPort } from './domain/ports/image-generator.port';
 
 @Module({
-  imports: [],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+  ],
   controllers: [ReceiptController],
   providers: [
     GenerateRandomReceiptUseCase,

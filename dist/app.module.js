@@ -8,6 +8,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
+const config_1 = require("@nestjs/config");
 const receipt_controller_1 = require("./infrastructure/controllers/receipt.controller");
 const generate_random_receipt_use_case_1 = require("./application/use-cases/generate-random-receipt.use-case");
 const generate_random_receipt_image_use_case_1 = require("./application/use-cases/generate-random-receipt-image.use-case");
@@ -20,7 +21,11 @@ let AppModule = class AppModule {
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
-        imports: [],
+        imports: [
+            config_1.ConfigModule.forRoot({
+                isGlobal: true,
+            }),
+        ],
         controllers: [receipt_controller_1.ReceiptController],
         providers: [
             generate_random_receipt_use_case_1.GenerateRandomReceiptUseCase,
