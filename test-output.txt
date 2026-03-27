@@ -1,0 +1,14 @@
+
+> tmp-app@0.0.1 test:e2e
+> jest --config ./test/jest-e2e.json
+
+PASS test/app.e2e-spec.ts
+  AppController (e2e)
+    √ /receipts/random (GET) without api key should fail (133 ms)
+    √ /receipts/random (GET) with api key should succeed and return pdf buffer (30 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        1.136 s
+Ran all test suites.
